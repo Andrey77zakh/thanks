@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Программа выходного дня — Спасибо за то, что ты есть</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fef9f2;
+            font-family: 'Inter', sans-serif;
+            color: #3e2a21;
+            line-height: 1.5;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        /* душевный декор */
+        .title-block {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .program-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #b47c56;
+            background: #f8ede3;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 500;
+            color: #6b3f28;
+            letter-spacing: -0.3px;
+        }
+
+        .main-thought {
+            background: #fffaf5;
+            border-left: 4px solid #e7c6ae;
+            padding: 1.2rem 1.8rem;
+            margin: 2rem 0 1.8rem;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            color: #4f3422;
+            font-style: normal;
+        }
+
+        .themes {
+            margin: 1.8rem 0 2rem;
+        }
+
+        .themes-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #7b543c;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+        }
+
+        .theme-list li {
+            background: white;
+            border: 1px solid #f0dfd0;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #6e4934;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .theme-list li i {
+            margin-right: 6px;
+            color: #cd9773;
+            font-size: 0.8rem;
+        }
+
+        .part {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+            border: 1px solid #f5e6db;
+            overflow: hidden;
+        }
+
+        .part-header {
+            background: #fdf5ed;
+            padding: 1rem 1.8rem;
+            border-bottom: 1px solid #f2e0d2;
+        }
+
+        .part-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #794f36;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .part-header h2 i {
+            font-size: 1.5rem;
+            color: #c28b64;
+        }
+
+        .part-body {
+            padding: 1.5rem 1.8rem;
+        }
+
+        .desc-text {
+            margin-bottom: 1rem;
+            color: #4f382a;
+        }
+
+        .formats {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .format-badge {
+            background: #fbf3ec;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #8f5e42;
+        }
+
+        .need-people {
+            background: #fef7f0;
+            padding: 0.9rem 1.2rem;
+            border-radius: 18px;
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            border: 1px solid #f3e4d8;
+        }
+
+        .need-people i {
+            color: #c28b64;
+            width: 24px;
+        }
+
+        .two-cols {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .col {
+            flex: 1;
+            background: #fefcf9;
+            border-radius: 20px;
+            padding: 0.2rem 0 0.2rem 0;
+        }
+
+        .col h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #8a5d43;
+            margin-bottom: 0.5rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: #f0e2d6;
+        }
+
+        .footer-quote {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #b28668;
+            border-top: 1px solid #f1e0d2;
+            padding-top: 1.5rem;
+        }
+
+        @media (max-width: 650px) {
+            .page {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .part-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="title-block">
+        <div class="program-badge">программа выходного дня</div>
+        <h1>«Спасибо за то, что ты есть»</h1>
+    </div>
+
+    <!-- Главная мысль -->
+    <div class="main-thought">
+        <i class="fas fa-feather-alt" style="margin-right: 8px; color:#c28b64;"></i> 
+        <strong>Главная мысль:</strong> Благодарность как часть нашей жизни. Мы говорим «спасибо» тем, кто есть в нашей жизни, и кто делает нашу жизнь, — от близких и друзей до Бога.
+    </div>
+
+    <!-- Темы спасибо -->
+    <div class="themes">
+        <div class="themes-title"><i class="fas fa-heart" style="margin-right: 6px;"></i> Темы «спасибо»</div>
+        <ul class="theme-list">
+            <li><i class="fas fa-female"></i> Спасибо маме и папе</li>
+            <li><i class="fas fa-child"></i> Спасибо бабушке и дедушке</li>
+            <li><i class="fas fa-heart"></i> Спасибо мужу и жене</li>
+            <li><i class="fas fa-user-friends"></i> Спасибо другу</li>
+            <li><i class="fas fa-baby-carriage"></i> Спасибо ребёнку</li>
+            <li><i class="fas fa-hands-helping"></i> Спасибо тому, кто был рядом в трудный день</li>
+            <li><i class="fas fa-tree"></i> Спасибо родине</li>
+            <li><i class="fas fa-church"></i> Спасибо Богу</li>
+            <li><i class="fas fa-smile-wink"></i> Спасибо вам, что вы есть, и что пришли сегодня к нам</li>
+        </ul>
+    </div>
+
+    <!-- 1 Часть - Душевный концерт -->
+    <div class="part">
+        <div class="part-header">
+            <h2><i class="fas fa-music"></i> 1 Часть — Душевный концерт</h2>
+        </div>
+        <div class="part-body">
+            <div class="desc-text">
+                Номера о добре, любви, взаимопомощи, важности каждого человека и Важности Бога в нашей жизни, а также песни благодарности.
+            </div>
+            <div class="formats">
+                <span class="format-badge"><i class="fas fa-microphone-alt"></i> Песни</span>
+                <span class="format-badge"><i class="fas fa-guitar"></i> Музыка</span>
+                <span class="format-badge"><i class="fas fa-book"></i> Стихи</span>
+            </div>
+            <div class="need-people">
+                <i class="fas fa-user-friends"></i> <strong>Кто нужен:</strong> Ведущий (-ие), поющие, играющие и стихи читающие
+            </div>
+        </div>
+    </div>
+
+    <!-- 2 часть - Свои люди -->
+    <div class="part">
+        <div class="part-header">
+            <h2><i class="fas fa-leaf"></i> 2 часть — Свои люди</h2>
+        </div>
+        <div class="part-body">
+            <div class="two-cols">
+                <div class="col">
+                    <h3><i class="fas fa-mug-hot"></i> Для взрослых</h3>
+                    <p style="margin: 0.2rem 0 0.8rem 0;">Общение за чашкой чая / интерактив / что-то другое интересное</p>
+                    <div class="need-people" style="margin-top: 0.2rem;">
+                        <i class="fas fa-chalkboard-user"></i> <strong>Кто нужен:</strong> Спикеры (ведущие 1-2)
+                    </div>
+                </div>
+                <div class="col">
+                    <h3><i class="fas fa-puzzle-piece"></i> Для детей</h3>
+                    <p style="margin: 0.2rem 0 0.8rem 0;">Квест + поделка</p>
+                    <div class="need-people" style="margin-top: 0.2rem;">
+                        <i class="fas fa-map-signs"></i> <strong>Кто нужен:</strong> Инициатор квеста, ответственные за станции
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-quote">
+        <i class="fas fa-heart" style="margin-right: 6px;"></i> Спасибо, что вы есть
+    </div>
+</div>
+</body>
+</html>
